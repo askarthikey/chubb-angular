@@ -1,0 +1,23 @@
+<p>products works!</p>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Product</th>
+      <th>Price</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (product of products; track product.id) {
+      <tr [class.high-price]="product.price > 20000">
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>₹{{ product.price }}</td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="3">No products available</td>
+      </tr>
+    }
+  </tbody>
+</table>

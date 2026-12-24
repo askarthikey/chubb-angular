@@ -1,0 +1,63 @@
+<section>
+  <h2>Student Attendance Dashboard</h2>
+  <button type="button" (click)="toggleAttendance()">Show/Hide Attendance</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th [hidden]="!showAttendance">Attendance</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (student of students; track student.id) {
+        <tr>
+          <td>{{ student.name }}</td>
+          <td [hidden]="!showAttendance">{{ student.attendance }}%</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="2">No students available</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Student Result Dashboard</h2>
+  <button type="button" (click)="showPassedStudents()">Show Passed Students</button>
+  <button type="button" (click)="showFailedStudents()">Show Failed Students</button>
+  <button type="button" (click)="showAllStudents()">Show All Students</button>
+
+  <p>Total students currently visible: {{ visibleStudents.length }}</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Marks</th>
+        <th>Result</th>
+        <th>Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (student of visibleStudents; track student.id) {
+        <tr>
+          <td>{{ student.name }}</td>
+          <td>{{ student.marks }}</td>
+          <td [style.color]="student.marks >= 40 ? 'green' : 'red'">
+            {{ student.marks >= 40 ? 'PASS' : 'FAIL' }}
+          </td>
+          <td>
+            <button type="button" [disabled]="!student.active">View Details</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4">No students available</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

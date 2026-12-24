@@ -1,0 +1,27 @@
+<p>employee works!</p>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Department</th>
+      <th>Salary</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (employee of employees; track employee.id) {
+      @if (employee.department === 'IT') {
+        <tr [class.inactive]="!employee.active">
+          <td>{{ employee.id }}</td>
+          <td>{{ employee.name }}</td>
+          <td>{{ employee.department }}</td>
+          <td>₹{{ employee.salary }}</td>
+          <td>{{ employee.active ? 'Active' : 'Inactive' }}</td>
+        </tr>
+      }
+    }
+  </tbody>
+</table>
+
+<p>Total employees: {{ employees.length }}</p>

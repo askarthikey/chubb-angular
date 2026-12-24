@@ -1,0 +1,18 @@
+<p>course-management works!</p>
+<ul>
+  @for (course of courses; track course.name) {
+    <li>
+      <h2>{{ course.name }}</h2>
+      <p>Duration: {{ course.duration }}</p>
+      <p>Number of topics: {{ course.topics.length }}</p>
+
+      <ul>
+        @for (topic of course.topics; track topic) {
+          <li>{{ topic }}</li>
+        }
+      </ul>
+    </li>
+  } @empty {
+    <li>No courses available.</li>
+  }
+</ul>

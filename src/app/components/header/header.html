@@ -1,0 +1,77 @@
+<!-- <p>header works!</p>
+<ul>
+    @for (student of students; track student;let i=$index) {
+        <li>{{i+1}}-{{student}}</li>
+        @if($first){
+            <strong> first student </strong>
+        }
+        @if($last){
+            <strong>last student</strong>
+        }
+    }
+    @empty{
+        <li>No student available</li>
+    }
+</ul> -->
+
+<!-- <h2>Student Records</h2>
+<label for="course">Select course</label>
+<select [(ngModel)]="selectedCourse" (change)="filterStudentsByCourse()">
+    <option value="All">All</option>
+    @for(course of courses; track course){
+        <option [value]="course">{{course}}</option>
+    }
+</select>
+
+
+<button (click)="getAngularStudents()">SHow angular students</button>
+<button (click)="getAllStudents()">Show all students</button>
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Course</th>
+        <th>Months</th>
+    </tr>
+    @for(student of students; track student.id;){
+        <tr>
+            <td>{{student.id}}</td>
+            <td>{{student.name}}</td>
+            <td>{{student.course}}</td>
+            <td>{{student.months}}</td>
+        </tr>
+    }
+</table> -->
+
+
+<label for="category">Select category</label>
+<select id="category" [(ngModel)]="selectedCategory" (change)="getProductsByCategory(selectedCategory)">
+    @for(category of categories; track category){
+        <option [value]="category">{{category}}</option>
+    }
+</select>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(product of products; track product.id){
+            <tr>
+                <td>{{product.id}}</td>
+                <td>{{product.name}}</td>
+                <td>{{product.category}}</td>
+                <td>{{product.price}}</td>
+            </tr>
+        } @empty {
+            <tr>
+                <td colspan="4">No products found</td>
+            </tr>
+        }
+    </tbody>
+</table>
